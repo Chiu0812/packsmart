@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PackSmart | Learn to pack a carry-on</title>
+  <meta name="description" content="Learn how to pack a week of clothes into one carry-on.">
+  <meta name="theme-color" content="#17181A">
+
+  <nav id="mainNav" class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#home">
+        <img src="icons/logo.svg" alt="" width="38" height="38"> PackSmart
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+              aria-controls="menu" aria-expanded="false" aria-label="Open menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#start">Getting Started</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tutorial">Tutorial</a></li>
+          <li class="nav-item"><a class="nav-link" href="#practice">Practice</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tips">Tips &amp; Resources</a></li>
+        </ul>
+        <button id="installBtn" class="btn btn-sign ms-lg-3 my-2 my-lg-0" hidden>Install app</button>
+      </div>
+    </div>
+  </nav>
+
+    <!-- PWA: the manifest describes the app -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+  <!-- Bootstrap (saved locally so it works offline)-->
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="100" tabindex="0">
+  
+  <!--HOME-->
+  <header id="home" class="hero">
+    <div class="container">
+      <div class="row align-items-center gy-5 gx-lg-5">
+        <div class="col-lg-6">
+          <h1>Fit a whole week in one carry-on</h1>
+          <p class="lead">PackSmart teaches you how to choose your clothes, roll them, and layer your suitcase so everything fits and nothing gets left behind.</p>
+          <p>By the end you'll know how to:</p>
+          <ul>
+            <li>Build outfits from just a few pieces</li>
+            <li>Roll clothes to save space</li>
+            <li>Organize with packing cubes</li>
+            <li>Pack liquids the right way for airport security</li>
+          </ul>
+          <a class="btn btn-ink btn-lg mt-2" href="#tutorial">Start the tutorial</a>
+        </div>
+        <div class="col-lg-6">
+          <img class="img-fluid art" src="images/diagram.svg" alt="Diagram of a packed suitcase with liquids on top, rolled clothes in the middle and shoes at the bottom">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!--GETTING STARTED-->
+  <section id="start">
+    <div class="container">
+      <div class="row gy-5 gx-lg-5">
+        <div class="col-lg-5">
+          <h2>Getting started</h2>
+          <p>Gather these before you begin. Check off what you already have. Your checkmarks are saved on this device.</p>
+          <p class="count"><span id="packedCount">0</span> of <span id="totalCount">0</span> ready</p>
+          <div class="progress" role="progressbar" aria-label="Items ready">
+            <div id="progressBar" class="progress-bar"></div>
+          </div>
+          <button id="resetList" class="btn btn-link px-0 mt-2">Clear checklist</button>
+        </div>
+        <div class="col-lg-7">
+          <div id="checklist" class="checklist">
+            <label><input class="form-check-input" type="checkbox"> Carry-on suitcase</label>
+            <label><input class="form-check-input" type="checkbox"> 3 packing cubes</label>
+            <label><input class="form-check-input" type="checkbox"> Clear quart-size bag for liquids</label>
+            <label><input class="form-check-input" type="checkbox"> Travel-size toiletries</label>
+            <label><input class="form-check-input" type="checkbox"> 2 pairs of shoes (wear the bigger pair)</label>
+            <label><input class="form-check-input" type="checkbox"> Bag for dirty laundry</label>
+            <label><input class="form-check-input" type="checkbox"> Phone charger and power bank</label>
+            <label><input class="form-check-input" type="checkbox"> Medications</label>
+            <label><input class="form-check-input" type="checkbox"> ID or passport</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--TUTORIAL-->
+  <section id="tutorial" class="tinted">
+    <div class="container">
+      <h2>How to pack smart, in 6 steps</h2>
+
+      <div class="step">
+        <span class="gate" aria-hidden="true">1</span>
+        <div>
+          <h3>Check your trip</h3>
+          <p>Before you touch your closet, answer three questions: How many days am I going? What's the weather? What will I actually be doing?</p>
+          <p>A beach weekend and a week of job interviews need completely different bags. Write down your plans for each day and pack for those.</p>
+        </div>
+        <figure class="art">
+          <img src="images/01-trip.jpg" alt="A planner, phone showing the weather forecast, sunglasses and a small notebook laid out on a table" width="900" height="900" loading="lazy">
+          <figcaption>Plan each day and check the forecast first.</figcaption>
+        </figure>
+      </div>
+
+      <div class="step">
+        <span class="gate" aria-hidden="true">2</span>
+        <div>
+          <h3>Pick clothes that all match</h3>
+          <p>Choose 2 or 3 colors so every top goes with every bottom. Just 3 tops and 2 pairs of pants give you 6 different outfits.</p>
+        </div>
+        <figure class="art">
+          <img src="images/02-outfits.jpg" alt="Three folded t-shirts in white and gray above two pairs of pants, gray jeans and white chinos" width="900" height="900" loading="lazy">
+          <figcaption>3 tops + 2 bottoms = 6 outfits.</figcaption>
+        </figure>
+      </div>
+
+      <div class="step">
+        <span class="gate" aria-hidden="true">3</span>
+        <div>
+          <h3>Roll your clothes</h3>
+          <p>Lay the shirt flat, fold the sides and sleeves in, then roll tightly from the bottom up. Rolling works best for t-shirts, jeans and workout clothes. Fold stiff items like blazers flat.</p>
+        </div>
+        <figure class="art">
+          <img src="images/03-roll.jpg" alt="A t-shirt shown three ways: laid flat, folded into a long strip, and rolled tight" width="900" height="900" loading="lazy">
+          <figcaption>Lay it flat → fold the sides in → roll it tight.</figcaption>
+        </figure>
+      </div>
+
+      <div class="step">
+        <span class="gate" aria-hidden="true">4</span>
+        <div>
+          <h3>Group things in packing cubes</h3>
+          <p>Give each type of item its own cube: tops in one, socks and underwear in another, electronics in a third. You'll find things without unpacking your whole bag.</p>
+        </div>
+        <figure class="art">
+          <img src="images/04-cubes.jpg" alt="Three open packing cubes: one with folded tops, one with socks, one with charging cables and a plug" width="900" height="900" loading="lazy">
+          <figcaption>One cube each for tops, socks and tech.</figcaption>
+        </figure>
+      </div>
+
+      <div class="step">
+        <span class="gate" aria-hidden="true">5</span>
+        <div>
+          <h3>Follow the 3-1-1 rule for liquids</h3>
+          <p>For flights in the U.S., carry-on liquids go in bottles of 3.4 oz (100 ml) or less, all inside 1 quart-size bag, with 1 bag per person. The size of the bottle counts, even if it's almost empty. There are exceptions for things like medication.</p>
+        </div>
+        <figure class="art">
+          <img src="images/05-liquids.jpg" alt="Three small travel bottles inside one clear quart-size zip bag" width="900" height="900" loading="lazy">
+          <figcaption>3.4 oz bottles, 1 quart bag, 1 per person.</figcaption>
+        </figure>
+      </div>
+
+      <div class="step">
+        <span class="gate" aria-hidden="true">6</span>
+        <div>
+          <h3>Layer your suitcase</h3>
+          <p>Shoes and heavy items go at the bottom, near the wheels. Rolled clothes fill the middle. Your liquids bag goes on top so you can grab it fast. Keep medication, your passport and your power bank with you.</p>
+        </div>
+        <figure class="art">
+          <img src="images/06-suitcase.jpg" alt="An open carry-on suitcase with the liquids bag on top, rolled clothes in the middle and sneakers at the bottom" width="900" height="900" loading="lazy">
+          <figcaption>Liquids on top, clothes in the middle, shoes at the bottom.</figcaption>
+        </figure>
+      </div>
+
+      <div class="row g-4 mt-4">
+        <div class="col-lg-8">
+          <h3>Watch it being done</h3>
+          <video id="video" class="w-100 media" controls preload="metadata" playsinline hidden>
+            <source src="media/video.mp4" type="video/mp4">
+          </video>
+          <div class="slot" data-for="video">Your video goes here.<br>Save it as <code>media/video.mp4</code> and it will appear.</div>
+        </div>
+        <div class="col-lg-4">
+          <h3>Listen to the steps</h3>
+                    <audio id="audio" class="w-100" controls preload="metadata" hidden>
+            <source src="media/narration.mp3.mp3" type="audio/mpeg">
+          </audio>
+          <div class="slot" data-for="audio">Your voice recording goes here.<br>Save it as <code>media/narration.m4a</code> or <code>media/narration.mp3</code>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--PRACTICE-->
+  <section id="practice">
+    <div class="container narrow">
+      <h2>Test your packing skills</h2>
+      <p>5 quick questions. You'll see the answer as soon as you pick one.</p>
+      <div id="quiz" class="ticket" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!--TIPS & RESOURCES -->
+  <section id="tips" class="tinted">
+    <div class="container">
+      <div class="row gy-5 gx-lg-5">
+        <div class="col-lg-7">
+          <h2>Common mistakes</h2>
+          <h3>Packing "just in case"</h3>
+          <p>If you can't name the day you'll wear it, leave it home.</p>
+          <h3>Putting a power bank in a checked bag</h3>
+          <p>Spare lithium batteries, including power banks, have to be in your carry-on.</p>
+          <h3>Checking your medication</h3>
+          <p>Checked bags get delayed. Anything you can't go a day without stays with you.</p>
+          <h3>Filling the bag to the top</h3>
+          <p>Leave some room for whatever you buy on the trip.</p>
+        </div>
+        <div class="col-lg-5">
+          <h2>Learn more</h2>
+          <ul class="links">
+            <li><a href="https://www.tsa.gov/travel/security-screening/whatcanibring/all" target="_blank" rel="noopener">TSA: What can I bring?</a><span>Search any item to see if it can fly</span></li>
+            <li><a href="https://www.faa.gov/hazmat/packsafe" target="_blank" rel="noopener">FAA: PackSafe</a><span>Rules for batteries and dangerous items</span></li>
+            <li><a href="https://travel.state.gov" target="_blank" rel="noopener">Travel.State.Gov</a><span>Passports and international travel info</span></li>
+            <li><a href="https://www.weather.gov" target="_blank" rel="noopener">National Weather Service</a><span>Check the forecast before you pack</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">PackSmart. A final project for Multimedia Computing.</div>
+  </footer>
+
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
