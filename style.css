@@ -1,6 +1,3 @@
-/* PackSmart styles. The layout is based on airport signs. The colors come from
-   a palladium (brushed metal) credit card: graphite, silver and soft white.
-   Want to change the colors? Edit the values in :root below. */
 :root {
   --ink: #17181A;        /* graphite: text, navbar, borders */
   --sign: #C9CDD2;       /* palladium silver: highlights */
