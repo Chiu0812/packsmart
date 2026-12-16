@@ -1,4 +1,4 @@
-/* ---------- 1. Checklist (saved on the visitor's device) ---------- */
+// 1. Checklist (saved on the visitor's device)
 const boxes = document.querySelectorAll('#checklist input');
 
 function loadChecks() {
@@ -8,7 +8,7 @@ function loadChecks() {
 function saveChecks() {
   try {
     localStorage.setItem('packsmart-checks', JSON.stringify([...boxes].map(b => b.checked)));
-  } catch { /* storage is blocked, the checklist still works */ }
+  } catch {  }
 }
 function updateProgress() {
   const done = [...boxes].filter(b => b.checked).length;
@@ -30,9 +30,7 @@ document.getElementById('resetList').addEventListener('click', () => {
 updateProgress();
 
 
-/* ---------- 2. Quiz ----------
-   To change a question, edit the text here.
-   "correct" is the position of the right answer, counting from 0. */
+// 2. Quiz 
 const questions = [
   { q: 'What should you do before you start picking clothes?',
     answers: ['Buy a bigger suitcase', 'Check how long you\'re going, the weather and your plans', 'Pack all your shoes'],
@@ -100,7 +98,7 @@ function showScore() {
 showQuestion();
 
 
-/* ---------- 3. Show the video and audio once the files exist ---------- */
+// 3. Show the video and audio once the files exist
 ['video', 'audio'].forEach(id => {
   const player = document.getElementById(id);
   const slot = document.querySelector(`[data-for="${id}"]`);
@@ -110,7 +108,7 @@ showQuestion();
 });
 
 
-/* ---------- 4. Close the phone menu after tapping a link ---------- */
+// 4. Close the phone menu after tapping a link
 document.querySelectorAll('#menu .nav-link').forEach(link =>
   link.addEventListener('click', () => {
     const menu = document.getElementById('menu');
@@ -118,7 +116,7 @@ document.querySelectorAll('#menu .nav-link').forEach(link =>
   }));
 
 
-/* ---------- 5. PWA: register the service worker ---------- */
+// 5. PWA: register the service worker
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('sw.js')
@@ -127,8 +125,7 @@ if ('serviceWorker' in navigator) {
 }
 
 
-/* ---------- 6. PWA: the "Install app" button ----------
-   Chrome and Edge fire this event when the site can be installed. */
+// 6 PWA: the "Install app" button
 let installEvent = null;
 const installBtn = document.getElementById('installBtn');
 
