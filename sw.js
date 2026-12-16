@@ -1,5 +1,3 @@
-/* PackSmart service worker: this is what makes the site work offline. */
-
 const CACHE = 'packsmart-v3';
 
 // The files the app needs to work without internet
@@ -31,7 +29,7 @@ self.addEventListener('install', event => {
   self.skipWaiting();
 });
 
-// Step 2: ACTIVATE. Delete copies left over from older versions.
+// Step 2: ACTIVATE.
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
@@ -42,7 +40,7 @@ self.addEventListener('activate', event => {
   );
 });
 
-// Step 3: FETCH. Try the internet first. If that fails, use the saved copy.
+// Step 3: FETCH. 
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET') return;
